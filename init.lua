@@ -1009,7 +1009,10 @@ do
 
   -- Render markdown
   vim.pack.add({ gh('MeanderingProgrammer/render-markdown.nvim') })
-  require('render-markdown').setup({ enabled = true })
+  require('render-markdown').setup({
+    enabled = true,
+    code = { disable_background = true },
+  })
   vim.keymap.set('n', '<leader>tm', '<cmd>RenderMarkdown toggle<cr>', { desc = 'Toggle Render Markdown' })
 
   -- lazydev for Neovim Lua development
