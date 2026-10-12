@@ -381,27 +381,43 @@ end
 
 -- ============================================================
 -- SECTION 3: COLORSCHEME
--- abyss via lua/colorschemes/abyss/
+-- quill (default, light/dark via 'background') via lua/colorschemes/quill/
+-- abyss via lua/colorschemes/abyss/, kept available behind :Abyss
 -- ============================================================
 do
-  require('colorschemes.abyss')
+  require('colorschemes.quill').setup()
 
-  local set_hl = vim.api.nvim_set_hl
-  set_hl(0, 'Pmenu', { bg = 'none' })
-  set_hl(0, 'BlinkCmpMenu', { bg = 'none' })
-  set_hl(0, 'StatusLine', { bg = 'none' })
-  set_hl(0, 'Float', { bg = 'none' })
-  set_hl(0, 'NormalFloat', { bg = 'none' })
-  set_hl(0, 'FloatTitle', { bg = 'none' })
-  set_hl(0, 'FloatBorder', { bg = 'none' })
-  set_hl(0, 'BlinkCmpBorder', { bg = 'none' })
-  set_hl(0, 'BlinkCmpMenuBorder', { bg = 'none' })
-  set_hl(0, 'LspReferenceText', { bg = 'none' })
-  set_hl(0, 'BlinkCmpDoc', { bg = 'none' })
-  set_hl(0, 'BlinkCmpDocBorder', { bg = 'none' })
+  vim.api.nvim_create_user_command('Quill', function(opts)
+    if opts.args == 'light' or opts.args == 'dark' then
+      vim.o.background = opts.args
+    end
+    require('colorschemes.quill').setup()
+  end, {
+    nargs = '?',
+    complete = function()
+      return { 'light', 'dark' }
+    end,
+    desc = 'Switch to quill colorscheme (optional: light|dark)',
+  })
 
   vim.api.nvim_create_user_command('Abyss', function()
     require('colorschemes.abyss')
+    for _, name in ipairs({
+      'Pmenu',
+      'BlinkCmpMenu',
+      'StatusLine',
+      'Float',
+      'NormalFloat',
+      'FloatTitle',
+      'FloatBorder',
+      'BlinkCmpBorder',
+      'BlinkCmpMenuBorder',
+      'LspReferenceText',
+      'BlinkCmpDoc',
+      'BlinkCmpDocBorder',
+    }) do
+      vim.api.nvim_set_hl(0, name, { bg = 'none' })
+    end
   end, { desc = 'Switch to abyss colorscheme' })
 end
 
