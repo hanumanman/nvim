@@ -382,22 +382,43 @@ end
 -- ============================================================
 -- SECTION 3: COLORSCHEME
 -- quill (default, light/dark via 'background') via lua/colorschemes/quill/
--- abyss via lua/colorschemes/abyss/, kept available behind :Abyss
+-- quill_everforest via lua/colorschemes/quill_everforest/, behind :QuillEverforest
+-- forestbones available behind :colorscheme forestbones
+-- abyss via lua/colorschemes/abyss/, available behind :Abyss
 -- ============================================================
 do
-  require('colorschemes.quill').setup()
+  vim.o.termguicolors = true
+  vim.o.background = 'dark'
+  vim.pack.add({
+    gh('rktjmp/lush.nvim'),
+    gh('zenbones-theme/zenbones.nvim'),
+  })
+  vim.cmd.colorscheme('quill')
 
   vim.api.nvim_create_user_command('Quill', function(opts)
     if opts.args == 'light' or opts.args == 'dark' then
       vim.o.background = opts.args
     end
-    require('colorschemes.quill').setup()
+    vim.cmd.colorscheme('quill')
   end, {
     nargs = '?',
     complete = function()
       return { 'light', 'dark' }
     end,
     desc = 'Switch to quill colorscheme (optional: light|dark)',
+  })
+
+  vim.api.nvim_create_user_command('QuillEverforest', function(opts)
+    if opts.args == 'light' or opts.args == 'dark' then
+      vim.o.background = opts.args
+    end
+    vim.cmd.colorscheme('quill_everforest')
+  end, {
+    nargs = '?',
+    complete = function()
+      return { 'light', 'dark' }
+    end,
+    desc = 'Switch to the Everforest quill colorscheme (optional: light|dark)',
   })
 
   vim.api.nvim_create_user_command('Abyss', function()
@@ -463,6 +484,21 @@ do
   local fzf_ok, fzf = pcall(require, 'fzf-lua')
   if fzf_ok then
     fzf.setup({
+      fzf_colors = {
+        ['fg'] = { 'fg', 'Normal' },
+        ['bg'] = { 'bg', 'Normal' },
+        ['hl'] = { 'fg', { 'Green', 'String' } },
+        ['fg+'] = { 'fg', { 'CursorLine', 'CursorColumn', 'Normal' } },
+        ['bg+'] = { 'bg', { 'CursorLine', 'CursorColumn' } },
+        ['hl+'] = { 'fg', { 'Aqua', 'PreProc' } },
+        ['info'] = { 'fg', { 'Aqua', 'PreProc' } },
+        ['border'] = { 'fg', { 'Grey', 'NonText' } },
+        ['prompt'] = { 'fg', { 'Orange', 'Number' } },
+        ['pointer'] = { 'fg', { 'Blue', 'Type' } },
+        ['marker'] = { 'fg', { 'Yellow', 'Constant' } },
+        ['spinner'] = { 'fg', { 'Yellow', 'Constant' } },
+        ['header'] = { 'fg', { 'Grey', 'Title' } },
+      },
       lsp = {
         code_actions = {
           trim_prompt = 'Apply suggested fix: ',
