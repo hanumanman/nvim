@@ -381,66 +381,11 @@ end
 
 -- ============================================================
 -- SECTION 3: COLORSCHEME
--- quill (default, light/dark via 'background') via lua/colorschemes/quill/
--- quill_everforest via lua/colorschemes/quill_everforest/, behind :QuillEverforest
--- forestbones available behind :colorscheme forestbones
--- abyss via lua/colorschemes/abyss/, available behind :Abyss
+-- itzt lives in colors/itzt.lua. Block closers and declared names come from
+-- after/queries/<lang>/highlights.scm, which extend the standard queries.
 -- ============================================================
-do
-  vim.o.termguicolors = true
-  vim.o.background = 'dark'
-  vim.pack.add({
-    gh('rktjmp/lush.nvim'),
-    gh('zenbones-theme/zenbones.nvim'),
-  })
-  vim.cmd.colorscheme('quill')
-
-  vim.api.nvim_create_user_command('Quill', function(opts)
-    if opts.args == 'light' or opts.args == 'dark' then
-      vim.o.background = opts.args
-    end
-    vim.cmd.colorscheme('quill')
-  end, {
-    nargs = '?',
-    complete = function()
-      return { 'light', 'dark' }
-    end,
-    desc = 'Switch to quill colorscheme (optional: light|dark)',
-  })
-
-  vim.api.nvim_create_user_command('QuillEverforest', function(opts)
-    if opts.args == 'light' or opts.args == 'dark' then
-      vim.o.background = opts.args
-    end
-    vim.cmd.colorscheme('quill_everforest')
-  end, {
-    nargs = '?',
-    complete = function()
-      return { 'light', 'dark' }
-    end,
-    desc = 'Switch to the Everforest quill colorscheme (optional: light|dark)',
-  })
-
-  vim.api.nvim_create_user_command('Abyss', function()
-    require('colorschemes.abyss')
-    for _, name in ipairs({
-      'Pmenu',
-      'BlinkCmpMenu',
-      'StatusLine',
-      'Float',
-      'NormalFloat',
-      'FloatTitle',
-      'FloatBorder',
-      'BlinkCmpBorder',
-      'BlinkCmpMenuBorder',
-      'LspReferenceText',
-      'BlinkCmpDoc',
-      'BlinkCmpDocBorder',
-    }) do
-      vim.api.nvim_set_hl(0, name, { bg = 'none' })
-    end
-  end, { desc = 'Switch to abyss colorscheme' })
-end
+vim.o.termguicolors = true
+vim.cmd.colorscheme('itzt')
 
 -- ============================================================
 -- SECTION 4: CORE UX PLUGINS
@@ -552,7 +497,7 @@ do
       padding = 7,
       max_width = 0,
       max_height = 0,
-      border = 'rounded',
+      border = 'single',
       win_options = { winblend = 0 },
     },
   })
@@ -707,10 +652,10 @@ do
       end
 
       map('K', function()
-        vim.lsp.buf.hover({ border = 'rounded' })
+        vim.lsp.buf.hover({ border = 'none' })
       end, 'Hover')
       map('<leader>e', function()
-        vim.diagnostic.open_float({ border = 'rounded' })
+        vim.diagnostic.open_float({ border = 'none' })
       end, 'Diagnostic float')
       map('<leader>q', function()
         require('fzf-lua').diagnostics_document()
@@ -825,11 +770,11 @@ do
     appearance = { nerd_font_variant = 'mono' },
     completion = {
       accept = { auto_brackets = { enabled = false } },
-      menu = { border = 'rounded' },
+      menu = { border = 'none' },
       documentation = {
         auto_show = true,
         auto_show_delay_ms = 100,
-        window = { border = 'rounded' },
+        window = { border = 'none' },
       },
     },
     sources = {
@@ -840,7 +785,7 @@ do
     },
     snippets = { preset = 'luasnip' },
     fuzzy = { implementation = 'prefer_rust_with_warning' },
-    signature = { enabled = true, window = { border = 'rounded' } },
+    signature = { enabled = true, window = { border = 'none' } },
   })
 
   vim.pack.add({ gh('supermaven-inc/supermaven-nvim') })
@@ -931,7 +876,7 @@ do
       relative = 'cursor',
       row = 0,
       col = 1,
-      border = 'rounded',
+      border = 'none',
     },
     on_attach = function(bufnr)
       local gs = require('gitsigns')
