@@ -207,12 +207,13 @@ do
           return
         end
 
-        ---@type lsp.CodeActionParams
-        ---@diagnostic disable-next-line: missing-parameter
-        local params = vim.lsp.util.make_range_params()
-        params.context = { only = { 'source.organizeImports' }, diagnostics = {} }
+        local range_params = vim.lsp.util.make_range_params(0, gopls.offset_encoding)
 
-        local responses = gopls:request_sync('textDocument/codeAction', params, 5000, bufnr)
+        local responses = gopls:request_sync('textDocument/codeAction', {
+          textDocument = range_params.textDocument,
+          range = range_params.range,
+          context = { only = { 'source.organizeImports' }, diagnostics = {} },
+        }, 5000, bufnr)
         local actions = (responses and responses.result) or {}
         for _, action in ipairs(actions) do
           if action.edit then
@@ -429,6 +430,9 @@ do
   local fzf_ok, fzf = pcall(require, 'fzf-lua')
   if fzf_ok then
     fzf.setup({
+      -- fzf-lua accepts table values here ({ 'fg', 'Normal' }), but its
+      -- `fzf_colors` annotation only permits strings.
+      ---@diagnostic disable: assign-type-mismatch
       fzf_colors = {
         ['fg'] = { 'fg', 'Normal' },
         ['bg'] = { 'bg', 'Normal' },
@@ -444,6 +448,7 @@ do
         ['spinner'] = { 'fg', { 'Yellow', 'Constant' } },
         ['header'] = { 'fg', { 'Grey', 'Title' } },
       },
+      ---@diagnostic enable: assign-type-mismatch
       lsp = {
         code_actions = {
           trim_prompt = 'Apply suggested fix: ',
