@@ -13,17 +13,19 @@
 --   * Comments sit at body level. They are prose, not a footnote.
 --
 -- The two palettes are not mirror images. On dark the accents are light inks
--- at body luminance, so hue carries them. On light the inks stay dark enough
--- to read on paper, and each one is pushed to the edge of its hue's gamut at
--- that lightness: body stays near-neutral, the accents do the colour work.
+-- at body luminance, with chroma pushed as far as the gamut allows. On light
+-- the inks stay dark enough to read on paper and get the same treatment: body
+-- stays near-neutral, and the accents do the colour work.
 --
 -- Dark OKLCH (hue, chroma, contrast against #14161a):
---   data (245, .012, 6.0)   comment (110, .032, 6.0)  call (242, .070, 6.0)
---   quiet (245, .012, 5.8)  control (45, .055, 5.7)   type (80, .075, 5.8)
---   fn (242, .050, 5.7)     loop (195, .055, 5.7)     cond (45, .050, 5.7)
---   block type (80, .050, 5.7)   member (245, .022, 5.3)
---   literal (150, .050, 5.2)     builtin (242, .038, 5.4)
+--   data (245, .012, 6.0)   comment (110, .055, 6.0)  call (245, .115, 6.0)
+--   quiet (245, .012, 5.8)  control (43, .105, 5.6)   type (75, .118, 5.7)
+--   fn (245, .095, 5.7)     loop (194, .085, 5.8)     cond (38, .115, 5.5)
+--   block type (82, .095, 5.6)   member (248, .035, 5.3)
+--   literal (150, .100, 5.3)     builtin (240, .080, 5.5)
 --   operator (245, .010, 4.2)    punct (245, .006, 4.2)
+--   error (20, .170, 5.8)   warn (80, .120, 7.9)
+--   info (242, .095, 6.6)   hint (155, .060, 6.2)   ok (151, .100, 6.9)
 --
 -- Light is solved against #f6f2e9: body at 12:1, accents at 4.6-6.1:1. Hue and
 -- chroma separate them, not brightness; red stays red, green stays green.
@@ -48,40 +50,40 @@ local DARK = {
   dim_hard = "#3a4049",
 
   data = "#8f959c",
-  comment = "#959680",
-  call = "#6d99bb",
+  comment = "#969770",
+  call = "#509ad5",
   quiet = "#8c9299",
-  control = "#af8876",
-  block_fn = "#7694ac",
-  block_loop = "#669999",
-  block_cond = "#ad8879",
-  block_type = "#a18d6e",
-  type = "#ab8d5c",
-  member = "#808c98",
-  literal = "#729078",
-  builtin = "#788fa2",
+  control = "#c87c5c",
+  block_fn = "#5b96c6",
+  block_loop = "#459f9d",
+  block_cond = "#cd775c",
+  block_type = "#ad8a48",
+  type = "#bc8732",
+  member = "#7a8d9f",
+  literal = "#589866",
+  builtin = "#5d93b8",
   operator = "#757a7f",
   punct = "#777a7d",
 
-  error = "#cf7f7f",
-  warn = "#c9a76a",
-  info = "#7f9fb8",
-  hint = "#8a9a8f",
-  ok = "#7fa88a",
+  error = "#ef656c",
+  warn = "#d4a34b",
+  info = "#63a2d0",
+  hint = "#78a185",
+  ok = "#6cae7c",
 
-  search = "#3a4d63",
+  search = "#344b66",
   search_fg = "#14161a",
-  incsearch = "#5b7591",
+  incsearch = "#6b89a8",
   statusline_nc_fg = "#5f6670",
   statusline_nc_bg = "#171a1f",
   tabline_fg = "#6c7583",
   pmenu_sel = "#2b3441",
   thumb = "#333b46",
   whitespace = "#2b3138",
-  diff_add = "#18241d",
-  diff_change = "#1d242e",
-  diff_delete = "#2a1e20",
-  diff_text = "#2a3a4d",
+  diff_add = "#17291c",
+  diff_change = "#1c2735",
+  diff_delete = "#2b1a1f",
+  diff_text = "#2c415c",
 }
 
 local LIGHT = {
