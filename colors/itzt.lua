@@ -13,10 +13,9 @@
 --   * Comments sit at body level. They are prose, not a footnote.
 --
 -- The two palettes are not mirror images. On dark the accents are light inks
--- at body luminance, so hue carries them. On light the inks are all dark and
--- dark inks have little chroma headroom, so body stays dark and neutral while
--- the accents sit lighter and much more saturated. That is why the light
--- palette carries absolute contrast targets instead of body fractions.
+-- at body luminance, so hue carries them. On light the inks stay dark enough
+-- to read on paper, and each one is pushed to the edge of its hue's gamut at
+-- that lightness: body stays near-neutral, the accents do the colour work.
 --
 -- Dark OKLCH (hue, chroma, contrast against #14161a):
 --   data (245, .012, 6.0)   comment (110, .032, 6.0)  call (242, .070, 6.0)
@@ -26,7 +25,8 @@
 --   literal (150, .050, 5.2)     builtin (242, .038, 5.4)
 --   operator (245, .010, 4.2)    punct (245, .006, 4.2)
 --
--- Light is solved against #f6f2e9 with body at 12:1 and the accents at 6.5:1.
+-- Light is solved against #f6f2e9: body at 12:1, accents at 4.6-6.1:1. Hue and
+-- chroma separate them, not brightness; red stays red, green stays green.
 
 vim.cmd("hi clear")
 if vim.fn.exists("syntax_on") == 1 then
@@ -96,40 +96,40 @@ local LIGHT = {
   dim_hard = "#c4bba9",
 
   data = "#332e2a",
-  comment = "#545e45",
-  call = "#00599e",
+  comment = "#56612f",
+  call = "#015ab1",
   quiet = "#35312c",
-  control = "#94451b",
-  block_fn = "#005a91",
-  block_loop = "#006163",
-  block_cond = "#8a421e",
-  block_type = "#7b4d00",
-  type = "#8c4c00",
+  control = "#a73d00",
+  block_fn = "#0060ad",
+  block_loop = "#016869",
+  block_cond = "#a73301",
+  block_type = "#7d5a00",
+  type = "#8b5502",
   member = "#676059",
-  literal = "#166d34",
-  builtin = "#215e86",
+  literal = "#007132",
+  builtin = "#036790",
   operator = "#615d58",
   punct = "#5e5b56",
 
-  error = "#a92f24",
-  warn = "#8a5a00",
-  info = "#2f6690",
-  hint = "#4f6b50",
-  ok = "#2f6b3a",
+  error = "#c1121f",
+  warn = "#9a6200",
+  info = "#0268a5",
+  hint = "#2c6c47",
+  ok = "#02752c",
 
-  search = "#f3dfa8",
+  search = "#f5d77e",
   search_fg = "#332e2a",
-  incsearch = "#f0c86a",
+  incsearch = "#edbd3f",
   statusline_nc_fg = "#857c6c",
   statusline_nc_bg = "#efe9dd",
   tabline_fg = "#7a7263",
   pmenu_sel = "#ddd4c4",
   thumb = "#c9bfae",
   whitespace = "#d8d0c0",
-  diff_add = "#e2efdc",
-  diff_change = "#e4ebf2",
-  diff_delete = "#f4e0dc",
-  diff_text = "#cfe0f5",
+  diff_add = "#dcefd4",
+  diff_change = "#e2ebf7",
+  diff_delete = "#f6d8d2",
+  diff_text = "#c9dcf7",
 }
 
 local p = vim.o.background == "light" and LIGHT or DARK
