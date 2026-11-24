@@ -1,45 +1,42 @@
--- itzt: a dark scheme where colour means one thing.
+-- itzt: a scheme where colour means one thing.
 --
 -- The rules, in one place:
 --
---   * Nothing is brighter than body text. Hierarchy comes from weight and
---     hue, not from luminance.
+--   * Hierarchy comes from weight and hue, not from luminance. Nothing
+--     outranks body text: on dark nothing is brighter, on light nothing is
+--     more contrasty.
 --   * Bold means "a callable is defined here", and nothing else.
 --   * Blue is a name: a call, a declared binding, a callable value. Keywords
 --     are quiet, because there are far more of them.
 --   * A block's opener and its closer share a hue, so `function` and its
 --     `end` pair up, and a loop never looks like a function.
---   * Comments sit at body luminance. They are prose, not a footnote.
+--   * Comments sit at body level. They are prose, not a footnote.
 --
--- The numbers are OKLCH (hue, chroma, contrast target against the
--- background), solved offline. The hex values are the result:
-
---   data      (245, 0.012, 6.0)
---   comment   (110, 0.032, 6.0)
---   call      (242, 0.070, 6.0)
---   quiet     (245, 0.012, 5.8)
---   control   ( 45, 0.055, 5.7)
---   block fn  (242, 0.050, 5.7)
---   block loop(195, 0.055, 5.7)
---   block cond( 45, 0.050, 5.7)
---   block type( 80, 0.050, 5.7)
---   type      ( 80, 0.075, 5.8)
---   member    (245, 0.022, 5.3)
---   literal   (150, 0.050, 5.2)
---   builtin   (242, 0.038, 5.4)
---   operator  (245, 0.010, 4.2)
---   punct     (245, 0.006, 4.2)
+-- The two palettes are not mirror images. On dark the accents are light inks
+-- at body luminance, so hue carries them. On light the inks are all dark and
+-- dark inks have little chroma headroom, so body stays dark and neutral while
+-- the accents sit lighter and much more saturated. That is why the light
+-- palette carries absolute contrast targets instead of body fractions.
+--
+-- Dark OKLCH (hue, chroma, contrast against #14161a):
+--   data (245, .012, 6.0)   comment (110, .032, 6.0)  call (242, .070, 6.0)
+--   quiet (245, .012, 5.8)  control (45, .055, 5.7)   type (80, .075, 5.8)
+--   fn (242, .050, 5.7)     loop (195, .055, 5.7)     cond (45, .050, 5.7)
+--   block type (80, .050, 5.7)   member (245, .022, 5.3)
+--   literal (150, .050, 5.2)     builtin (242, .038, 5.4)
+--   operator (245, .010, 4.2)    punct (245, .006, 4.2)
+--
+-- Light is solved against #f6f2e9 with body at 12:1 and the accents at 6.5:1.
 
 vim.cmd("hi clear")
 if vim.fn.exists("syntax_on") == 1 then
   vim.cmd("syntax reset")
 end
 
-vim.o.background = "dark"
 vim.o.termguicolors = true
 vim.g.colors_name = "itzt"
 
-local p = {
+local DARK = {
   bg = "#14161a",
   bg_alt = "#1a1d23",
   bg_float = "#1c2027",
@@ -71,7 +68,71 @@ local p = {
   info = "#7f9fb8",
   hint = "#8a9a8f",
   ok = "#7fa88a",
+
+  search = "#3a4d63",
+  search_fg = "#14161a",
+  incsearch = "#5b7591",
+  statusline_nc_fg = "#5f6670",
+  statusline_nc_bg = "#171a1f",
+  tabline_fg = "#6c7583",
+  pmenu_sel = "#2b3441",
+  thumb = "#333b46",
+  whitespace = "#2b3138",
+  diff_add = "#18241d",
+  diff_change = "#1d242e",
+  diff_delete = "#2a1e20",
+  diff_text = "#2a3a4d",
 }
+
+local LIGHT = {
+  bg = "#f6f2e9",
+  bg_alt = "#efe9dd",
+  bg_float = "#fbf8f1",
+  bg_line = "#f1ebe0",
+  bg_sel = "#e6dfd1",
+  bg_hl = "#ece5d8",
+  border = "#d8d0c0",
+  dim = "#9c9280",
+  dim_hard = "#c4bba9",
+
+  data = "#332e2a",
+  comment = "#545e45",
+  call = "#00599e",
+  quiet = "#35312c",
+  control = "#94451b",
+  block_fn = "#005a91",
+  block_loop = "#006163",
+  block_cond = "#8a421e",
+  block_type = "#7b4d00",
+  type = "#8c4c00",
+  member = "#676059",
+  literal = "#166d34",
+  builtin = "#215e86",
+  operator = "#615d58",
+  punct = "#5e5b56",
+
+  error = "#a92f24",
+  warn = "#8a5a00",
+  info = "#2f6690",
+  hint = "#4f6b50",
+  ok = "#2f6b3a",
+
+  search = "#f3dfa8",
+  search_fg = "#332e2a",
+  incsearch = "#f0c86a",
+  statusline_nc_fg = "#857c6c",
+  statusline_nc_bg = "#efe9dd",
+  tabline_fg = "#7a7263",
+  pmenu_sel = "#ddd4c4",
+  thumb = "#c9bfae",
+  whitespace = "#d8d0c0",
+  diff_add = "#e2efdc",
+  diff_change = "#e4ebf2",
+  diff_delete = "#f4e0dc",
+  diff_text = "#cfe0f5",
+}
+
+local p = vim.o.background == "light" and LIGHT or DARK
 
 local hi = function(groups)
   for name, spec in pairs(groups) do
@@ -106,28 +167,28 @@ hi({
 
   Visual = { bg = p.bg_sel },
   VisualNOS = { bg = p.bg_sel },
-  Search = { bg = "#3a4d63" },
-  IncSearch = { fg = p.bg, bg = "#5b7591" },
+  Search = { bg = p.search },
+  IncSearch = { fg = p.search_fg, bg = p.incsearch },
   CurSearch = { link = "IncSearch" },
   MatchParen = { fg = p.type, bold = true },
 
   StatusLine = { fg = p.data, bg = p.bg_alt },
-  StatusLineNC = { fg = "#5f6670", bg = "#171a1f" },
+  StatusLineNC = { fg = p.statusline_nc_fg, bg = p.statusline_nc_bg },
   WinSeparator = { fg = p.border },
   VertSplit = { link = "WinSeparator" },
 
-  TabLine = { fg = "#6c7583", bg = p.bg_alt },
+  TabLine = { fg = p.tabline_fg, bg = p.bg_alt },
   TabLineSel = { fg = p.data, bg = p.bg },
   TabLineFill = { bg = p.bg },
 
   Pmenu = { fg = p.data, bg = p.bg_float },
-  PmenuSel = { fg = p.data, bg = "#2b3441", bold = true },
+  PmenuSel = { fg = p.data, bg = p.pmenu_sel, bold = true },
   PmenuSbar = { bg = p.bg_float },
-  PmenuThumb = { bg = "#333b46" },
+  PmenuThumb = { bg = p.thumb },
 
   NonText = { fg = p.dim_hard },
   SpecialKey = { fg = p.dim_hard },
-  Whitespace = { fg = "#2b3138" },
+  Whitespace = { fg = p.whitespace },
   EndOfBuffer = { fg = p.bg },
   Conceal = { fg = p.member },
 
@@ -141,17 +202,17 @@ hi({
   ErrorMsg = { fg = p.error },
   WarningMsg = { fg = p.warn },
   QuickFixLine = { bg = p.bg_hl },
-  WildMenu = { fg = p.data, bg = "#2b3441" },
+  WildMenu = { fg = p.data, bg = p.pmenu_sel },
 
   SpellBad = { undercurl = true, sp = p.error },
   SpellCap = { undercurl = true, sp = p.warn },
   SpellRare = { undercurl = true, sp = p.ok },
   SpellLocal = { undercurl = true, sp = p.info },
 
-  DiffAdd = { bg = "#18241d" },
-  DiffChange = { bg = "#1d242e" },
-  DiffDelete = { bg = "#2a1e20" },
-  DiffText = { bg = "#2a3a4d" },
+  DiffAdd = { bg = p.diff_add },
+  DiffChange = { bg = p.diff_change },
+  DiffDelete = { bg = p.diff_delete },
+  DiffText = { bg = p.diff_text },
   Added = { fg = p.ok },
   Changed = { fg = p.info },
   Removed = { fg = p.error },

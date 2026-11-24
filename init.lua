@@ -384,9 +384,42 @@ end
 -- SECTION 3: COLORSCHEME
 -- itzt lives in colors/itzt.lua. Block closers and declared names come from
 -- after/queries/<lang>/highlights.scm, which extend the standard queries.
+--
+-- Omarchy writes the active theme's mode to
+-- ~/.local/state/omarchy/current/theme/colors.toml. Follow it at startup and
+-- whenever Neovim regains focus, so switching the desktop theme carries over.
+-- Anything else gets the dark palette.
 -- ============================================================
+local function omarchy_mode()
+  local path = vim.fn.expand('~/.local/state/omarchy/current/theme/colors.toml')
+  if vim.fn.filereadable(path) == 0 then
+    return nil
+  end
+  for _, line in ipairs(vim.fn.readfile(path)) do
+    local mode = line:match('^%s*mode%s*=%s*"(%a+)"')
+    if mode == 'light' or mode == 'dark' then
+      return mode
+    end
+  end
+  return nil
+end
+
+local function follow_omarchy()
+  local mode = omarchy_mode()
+  if mode and vim.o.background ~= mode then
+    vim.o.background = mode
+  end
+end
+
 vim.o.termguicolors = true
+vim.o.background = omarchy_mode() or 'dark'
 vim.cmd.colorscheme('itzt')
+
+vim.api.nvim_create_autocmd({ 'FocusGained', 'VimResume' }, {
+  group = vim.api.nvim_create_augroup('itzt-omarchy', { clear = true }),
+  callback = follow_omarchy,
+  desc = 'Follow the Omarchy theme light/dark mode',
+})
 
 -- ============================================================
 -- SECTION 4: CORE UX PLUGINS
