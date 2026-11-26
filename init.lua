@@ -780,9 +780,9 @@ do
       jsonc = web_formatters,
       css = web_formatters,
       vue = web_formatters,
-      markdown = { 'prettierd' },
-      html = { 'prettierd' },
-      scss = { 'prettierd' },
+      markdown = web_formatters,
+      html = web_formatters,
+      scss = web_formatters,
       sh = { 'shfmt' },
     },
   })
@@ -1032,6 +1032,8 @@ do
   require('render-markdown').setup({
     enabled = true,
     code = { disable_background = true },
+    yaml = { enabled = false },
+    latex = { enabled = false },
   })
   vim.keymap.set('n', '<leader>tm', '<cmd>RenderMarkdown toggle<cr>', { desc = 'Toggle Render Markdown' })
 
