@@ -265,7 +265,7 @@ end
 
 --- Config file markers used to detect a project's JS/TS toolchain.
 local toolchain_markers = {
-  biome = { 'biome.json', 'biome.jsonc' },
+  oxfmt = { '.oxfmtrc.json', '.oxfmtrc.jsonc', 'oxfmt.config.ts', 'oxfmt.config.mts' },
   prettier = {
     '.prettierrc',
     '.prettierrc.json',
@@ -296,7 +296,7 @@ local toolchain_markers = {
 --- Detect whether a buffer's project uses a given JS/TS toolchain.
 --- Checks config files first, then package.json fields and dependencies.
 ---@param bufnr integer
----@param kind 'biome'|'prettier'|'eslint'
+---@param kind 'oxfmt'|'prettier'|'eslint'
 ---@return boolean
 local function project_uses(bufnr, kind)
   if vim.fs.root(bufnr, toolchain_markers[kind]) then
@@ -325,7 +325,7 @@ local function project_uses(bufnr, kind)
     local deps = pkg[field]
     if type(deps) == 'table' then
       for name in pairs(deps) do
-        if kind == 'biome' and (name == '@biomejs/biome' or name == 'biome') then
+        if kind == 'oxfmt' and name == 'oxfmt' then
           return true
         end
         if kind == 'prettier' and name:match('^prettier') then
@@ -595,8 +595,8 @@ do
       },
     },
     vue_ls = {},
-    biome = {
-      root_markers = { 'biome.json', 'biome.jsonc' },
+    oxlint = {
+      root_markers = { '.oxlintrc.json' },
     },
     eslint = {
       root_markers = {
@@ -666,7 +666,6 @@ do
     'ruff',
     'emmet-language-server',
     'tailwindcss-language-server',
-    'biome',
     'eslint-lsp',
     'svelte-language-server',
     'ty',
@@ -674,6 +673,8 @@ do
     'stylua',
     'shfmt',
     'prettierd',
+    'oxfmt',
+    'oxlint',
     'gofumpt',
   }
   require('mason-tool-installer').setup({ ensure_installed = ensure_installed })
@@ -749,18 +750,18 @@ do
   vim.pack.add({ gh('stevearc/conform.nvim') })
 
   --- Resolve the web formatter for a buffer based on its project setup.
-  --- Biome wins when configured; prettier is used when only prettier is
-  --- configured; biome is the default when neither is present.
+  --- Oxfmt wins when configured; prettier is used when the project uses
+  --- prettier; oxfmt is the default when neither is present.
   ---@param bufnr integer
   ---@return string[]
   local function web_formatters(bufnr)
-    if project_uses(bufnr, 'biome') then
-      return { 'biome' }
+    if project_uses(bufnr, 'oxfmt') then
+      return { 'oxfmt' }
     end
     if project_uses(bufnr, 'prettier') then
       return { 'prettierd' }
     end
-    return { 'biome' }
+    return { 'oxfmt' }
   end
 
   require('conform').setup({
