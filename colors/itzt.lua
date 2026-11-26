@@ -12,23 +12,27 @@
 --     `end` pair up, and a loop never looks like a function.
 --   * Comments sit at body level. They are prose, not a footnote.
 --
--- The two palettes are not mirror images. On dark the accents are light inks
--- at body luminance, with chroma pushed as far as the gamut allows. On light
--- the inks stay dark enough to read on paper and get the same treatment: body
--- stays near-neutral, and the accents do the colour work.
+-- The hues come from Nordic's Frost and Aurora families. The rules above
+-- decide which hue goes where; Nordic only supplies the ink. The two palettes
+-- are not mirror images. On dark the accents are light inks at body luminance,
+-- with chroma pushed as far as the gamut allows. On light the Nordic hues are
+-- darkened to inks that read on paper and get the same treatment: body stays
+-- near-neutral, and the accents do the colour work. Light chroma runs about
+-- 1.75x the Nordic base, and the inks are lifted so the hues read brighter on
+-- paper; dark keeps the base.
 --
--- Dark OKLCH (hue, chroma, contrast against #14161a):
---   data (245, .012, 6.0)   comment (110, .055, 6.0)  call (245, .115, 6.0)
---   quiet (245, .012, 5.8)  control (43, .105, 5.6)   type (75, .118, 5.7)
---   fn (245, .095, 5.7)     loop (194, .085, 5.8)     cond (38, .115, 5.5)
---   block type (82, .095, 5.6)   member (248, .035, 5.3)
---   literal (150, .100, 5.3)     builtin (240, .080, 5.5)
---   operator (245, .010, 4.2)    punct (245, .006, 4.2)
---   error (20, .170, 5.8)   warn (80, .120, 7.9)
---   info (242, .095, 6.6)   hint (155, .060, 6.2)   ok (151, .100, 6.9)
+-- Dark OKLCH (hue, chroma, contrast against #242933):
+--   data (264, .024, 8.7)   comment (332, .054, 6.0)  call (249, .059, 5.4)
+--   quiet (266, .025, 8.2)  control (37, .082, 6.0)   type (84, .089, 9.3)
+--   fn (249, .059, 5.4)     loop (194, .048, 7.0)     cond (38, .096, 5.1)
+--   block type (84, .089, 9.3)   member (195, .054, 6.3)
+--   literal (131, .075, 7.2)     builtin (217, .062, 7.3)
+--   operator (254, .077, 3.6)    punct (256, .043, 3.0)
+--   error (14, .105, 4.2)   warn (84, .075, 10.1)
+--   info (217, .062, 7.3)   hint (131, .064, 8.1)   ok (131, .075, 7.2)
 --
--- Light is solved against #f6f2e9: body at 12:1, accents at 4.6-6.1:1. Hue and
--- chroma separate them, not brightness; red stays red, green stays green.
+-- Light is solved against #f7f8fb: body at 11.8:1, accents at 4.0-5.0:1. Hue
+-- and chroma separate them, not brightness; red stays red, green stays green.
 
 vim.cmd("hi clear")
 if vim.fn.exists("syntax_on") == 1 then
@@ -39,99 +43,99 @@ vim.o.termguicolors = true
 vim.g.colors_name = "itzt"
 
 local DARK = {
-  bg = "#14161a",
-  bg_alt = "#1a1d23",
-  bg_float = "#1c2027",
-  bg_line = "#181b20",
-  bg_sel = "#262e38",
-  bg_hl = "#20262e",
-  border = "#252b33",
-  dim = "#4e5661",
-  dim_hard = "#3a4049",
+  bg = "#242933",
+  bg_alt = "#191d24",
+  bg_float = "#1e222a",
+  bg_line = "#222630",
+  bg_sel = "#3b4252",
+  bg_hl = "#2e3440",
+  border = "#434c5e",
+  dim = "#4c566a",
+  dim_hard = "#3b4252",
 
-  data = "#8f959c",
-  comment = "#969770",
-  call = "#509ad5",
-  quiet = "#8c9299",
-  control = "#c87c5c",
-  block_fn = "#5b96c6",
-  block_loop = "#459f9d",
-  block_cond = "#cd775c",
-  block_type = "#ad8a48",
-  type = "#bc8732",
-  member = "#7a8d9f",
-  literal = "#589866",
-  builtin = "#5d93b8",
-  operator = "#757a7f",
-  punct = "#777a7d",
+  data = "#c0c8d8",
+  comment = "#be9db8",
+  call = "#81a1c1",
+  quiet = "#bbc3d4",
+  control = "#d79784",
+  block_fn = "#81a1c1",
+  block_loop = "#8fbcbb",
+  block_cond = "#d08770",
+  block_type = "#ebcb8b",
+  type = "#ebcb8b",
+  member = "#80b3b2",
+  literal = "#a3be8c",
+  builtin = "#88c0d0",
+  operator = "#5e81ac",
+  punct = "#60728a",
 
-  error = "#ef656c",
-  warn = "#d4a34b",
-  info = "#63a2d0",
-  hint = "#78a185",
-  ok = "#6cae7c",
+  error = "#c5727a",
+  warn = "#efd49f",
+  info = "#88c0d0",
+  hint = "#b1c89d",
+  ok = "#a3be8c",
 
-  search = "#344b66",
-  search_fg = "#14161a",
-  incsearch = "#6b89a8",
-  statusline_nc_fg = "#5f6670",
-  statusline_nc_bg = "#171a1f",
-  tabline_fg = "#6c7583",
-  pmenu_sel = "#2b3441",
-  thumb = "#333b46",
-  whitespace = "#2b3138",
-  diff_add = "#17291c",
-  diff_change = "#1c2735",
-  diff_delete = "#2b1a1f",
-  diff_text = "#2c415c",
+  search = "#2e3440",
+  search_fg = "#d8dee9",
+  incsearch = "#3b4252",
+  statusline_nc_fg = "#4c566a",
+  statusline_nc_bg = "#191d24",
+  tabline_fg = "#60728a",
+  pmenu_sel = "#2e3440",
+  thumb = "#434c5e",
+  whitespace = "#3b4252",
+  diff_add = "#3d4745",
+  diff_change = "#37414f",
+  diff_delete = "#43343e",
+  diff_text = "#3d4f5a",
 }
 
 local LIGHT = {
-  bg = "#f6f2e9",
-  bg_alt = "#efe9dd",
-  bg_float = "#fbf8f1",
-  bg_line = "#f1ebe0",
-  bg_sel = "#e6dfd1",
-  bg_hl = "#ece5d8",
-  border = "#d8d0c0",
-  dim = "#9c9280",
-  dim_hard = "#c4bba9",
+  bg = "#f7f8fb",
+  bg_alt = "#eceff4",
+  bg_float = "#ffffff",
+  bg_line = "#eceff4",
+  bg_sel = "#d8dee9",
+  bg_hl = "#e5e9f0",
+  border = "#d8dee9",
+  dim = "#60728a",
+  dim_hard = "#bbc3d4",
 
-  data = "#332e2a",
-  comment = "#56612f",
-  call = "#015ab1",
-  quiet = "#35312c",
-  control = "#a73d00",
-  block_fn = "#0060ad",
-  block_loop = "#016869",
-  block_cond = "#a73301",
-  block_type = "#7d5a00",
-  type = "#8b5502",
-  member = "#676059",
-  literal = "#007132",
-  builtin = "#036790",
-  operator = "#615d58",
-  punct = "#5e5b56",
+  data = "#2e3440",
+  comment = "#9a5c8f",
+  call = "#3f75ac",
+  quiet = "#4c566a",
+  control = "#bd4114",
+  block_fn = "#3f75ac",
+  block_loop = "#1d7f7f",
+  block_cond = "#c2441d",
+  block_type = "#8c6f2f",
+  type = "#8a6c2d",
+  member = "#268484",
+  literal = "#547e20",
+  builtin = "#017c94",
+  operator = "#4c566a",
+  punct = "#60728a",
 
-  error = "#c1121f",
-  warn = "#9a6200",
-  info = "#0268a5",
-  hint = "#2c6c47",
-  ok = "#02752c",
+  error = "#dc2450",
+  warn = "#907845",
+  info = "#017c94",
+  hint = "#547f22",
+  ok = "#547e20",
 
-  search = "#f5d77e",
-  search_fg = "#332e2a",
-  incsearch = "#edbd3f",
-  statusline_nc_fg = "#857c6c",
-  statusline_nc_bg = "#efe9dd",
-  tabline_fg = "#7a7263",
-  pmenu_sel = "#ddd4c4",
-  thumb = "#c9bfae",
-  whitespace = "#d8d0c0",
-  diff_add = "#dcefd4",
-  diff_change = "#e2ebf7",
-  diff_delete = "#f6d8d2",
-  diff_text = "#c9dcf7",
+  search = "#ebcb8b",
+  search_fg = "#191d24",
+  incsearch = "#e7c173",
+  statusline_nc_fg = "#60728a",
+  statusline_nc_bg = "#eceff4",
+  tabline_fg = "#60728a",
+  pmenu_sel = "#d8dee9",
+  thumb = "#bbc3d4",
+  whitespace = "#d8dee9",
+  diff_add = "#dae2d4",
+  diff_change = "#d6e0ed",
+  diff_delete = "#f2d2dc",
+  diff_text = "#bad9e1",
 }
 
 local p = vim.o.background == "light" and LIGHT or DARK
@@ -322,7 +326,7 @@ hi({
   ["@float"] = { fg = p.literal },
 
   ["@function"] = { fg = p.call },
-  ["@function.builtin"] = { fg = p.builtin },
+  ["@function.builtin"] = { fg = p.call },
   ["@function.call"] = { fg = p.call },
   ["@function.macro"] = { fg = p.call },
   ["@function.method"] = { fg = p.call },
