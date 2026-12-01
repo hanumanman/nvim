@@ -5,7 +5,7 @@
 --   * Hierarchy comes from weight and hue, not from luminance. Nothing
 --     outranks body text: on dark nothing is brighter, on light nothing is
 --     more contrasty.
---   * Bold means "a callable is defined here", and nothing else.
+--   * A declared callable is the only bold italic text.
 --   * Blue is a name: a call, a declared binding, a callable value. Keywords
 --     are quiet, because there are far more of them.
 --   * A block's opener and its closer share a hue, so `function` and its
@@ -331,7 +331,7 @@ hi({
   ["@function.macro"] = { fg = p.call },
   ["@function.method"] = { fg = p.call },
   ["@function.method.call"] = { fg = p.call },
-  ["@function.definition"] = { fg = p.call, bold = true },
+  ["@function.definition"] = { fg = p.call, bold = true, italic = true },
   ["@constructor"] = { fg = p.type },
 
   ["@keyword"] = { fg = p.quiet },
