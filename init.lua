@@ -423,7 +423,7 @@ vim.api.nvim_create_autocmd({ 'FocusGained', 'VimResume' }, {
 
 -- ============================================================
 -- SECTION 4: CORE UX PLUGINS
--- flash, which-key, mini modules, nvim-surround
+-- flash, which-key, mini modules, indent guides, nvim-surround
 -- ============================================================
 do
   vim.pack.add({ gh('folke/flash.nvim') })
@@ -448,6 +448,9 @@ do
   require('mini.bufremove').setup({})
   require('mini.indentscope').setup({})
   require('mini.tabline').setup({})
+
+  vim.pack.add({ gh('lukas-reineke/indent-blankline.nvim') })
+  require('ibl').setup({ indent = { char = '│' } })
 
   vim.pack.add({ { src = gh('kylechui/nvim-surround'), version = vim.version.range('^3.0.0') } })
   require('nvim-surround').setup({})
