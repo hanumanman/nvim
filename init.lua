@@ -60,6 +60,7 @@ do
   map('n', '<leader>x', '<cmd>bdelete<cr>', { desc = 'Close current buffer' })
   map('n', 'H', '<cmd>bprev<cr>', { desc = 'Previous buffer' })
   map('n', 'L', '<cmd>bnext<cr>', { desc = 'Next buffer' })
+  map('n', '<leader>cm', ':! ', { desc = 'Run shell command' })
 
   map('n', '<leader>bc', function()
     local cur = vim.api.nvim_get_current_buf()
