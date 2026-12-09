@@ -16,9 +16,10 @@
 -- built-in palette). The rules above decide which hue goes where; rasmus only
 -- supplies the ink. The two palettes are not mirror images. On dark the
 -- accents sit at or just under body luminance, with rasmus's own chroma. On
--- light the rasmus hues are darkened to inks that read on paper, with chroma
--- lifted about 1.3x so the hues stay apart: body stays near-neutral, and the
--- accents do the colour work; dark keeps the base.
+-- light the rasmus hues are darkened to inks that read on paper, then their
+-- chroma is lifted a further 1.5x and clamped at the sRGB edge for that
+-- lightness, so the hues stay apart: body stays near-neutral, and the accents
+-- do the colour work; dark keeps the base.
 --
 -- Dark OKLCH (hue, chroma, contrast against #1a1a19):
 --   data (90, .000, 11.4)   comment (106, .001, 8.6)  call (243, .063, 8.0)
@@ -30,7 +31,7 @@
 --   error (27, .096, 9.9)   warn (63, .094, 11.3)
 --   info (243, .061, 10.4)  hint (166, .065, 7.1)   ok (166, .064, 6.9)
 --
--- Light is solved against #eaeaea: body at 10.5:1, accents at 4.6-5.4:1. Hue
+-- Light is solved against #eaeaea: body at 10.5:1, accents at 4.6-5.6:1. Hue
 -- and chroma separate them, not brightness; red stays red, green stays green.
 
 vim.cmd("hi clear")
@@ -102,25 +103,25 @@ local LIGHT = {
 
   data = "#333332",
   comment = "#6a6a69",
-  call = "#3b6d93",
+  call = "#0b6ea8",
   quiet = "#4c4c4b",
-  control = "#9a5903",
-  block_fn = "#3b6d93",
-  block_loop = "#206a50",
-  block_cond = "#bc3a36",
-  block_type = "#9a5903",
-  type = "#9a5903",
-  member = "#206a50",
-  literal = "#2c755a",
-  builtin = "#316287",
-  operator = "#9a5903",
+  control = "#9a5900",
+  block_fn = "#0b6ea8",
+  block_loop = "#006c4e",
+  block_cond = "#d0001b",
+  block_type = "#9a5900",
+  type = "#9a5900",
+  member = "#006c4e",
+  literal = "#007857",
+  builtin = "#006299",
+  operator = "#9a5900",
   punct = "#767675",
 
-  error = "#9d4139",
-  warn = "#9a5903",
-  info = "#316287",
-  hint = "#2b755a",
-  ok = "#206a51",
+  error = "#b51c1c",
+  warn = "#9a5900",
+  info = "#006299",
+  hint = "#007857",
+  ok = "#006c4f",
 
   search = "#ffdeaa",
   search_fg = "#1a1a19",
