@@ -14,12 +14,10 @@
 --
 -- The hues come from the rasmus theme (rsms/sublime-theme, via the Helix
 -- built-in palette). The rules above decide which hue goes where; rasmus only
--- supplies the ink. The two palettes are not mirror images. On dark the
--- accents sit at or just under body luminance, with rasmus's own chroma. On
--- light the rasmus hues are darkened to inks that read on paper, then their
--- chroma is lifted a further 1.5x and clamped at the sRGB edge for that
--- lightness, so the hues stay apart: body stays near-neutral, and the accents
--- do the colour work; dark keeps the base.
+-- supplies the ink on dark. The two palettes are not mirror images. On dark
+-- the accents sit at or just under body luminance, with rasmus's own chroma.
+-- On light the palette is Solarized Light (Ethan Schoonover): base3 paper,
+-- base00 text, and the eight Solarized hues mapped to the same roles above.
 --
 -- Dark OKLCH (hue, chroma, contrast against #1a1a19):
 --   data (90, .000, 11.4)   comment (106, .001, 8.6)  call (243, .063, 8.0)
@@ -31,8 +29,11 @@
 --   error (27, .096, 9.9)   warn (63, .094, 11.3)
 --   info (243, .061, 10.4)  hint (166, .065, 7.1)   ok (166, .064, 6.9)
 --
--- Light is solved against #eaeaea: body at 10.5:1, accents at 4.6-5.6:1. Hue
--- and chroma separate them, not brightness; red stays red, green stays green.
+-- Solarized Light palette (https://ethanschoonover.com/solarized/):
+--   base03 #002b36  base02 #073642  base01 #586e75  base00 #657b83
+--   base0  #839496  base1  #93a1a1  base2  #eee8d5  base3  #fdf6e3
+--   yellow #b58900  orange #cb4b16  red    #dc322f  magenta #d33682
+--   violet #6c71c4  blue   #268bd2  cyan   #2aa198  green   #859900
 
 vim.cmd("hi clear")
 if vim.fn.exists("syntax_on") == 1 then
@@ -91,51 +92,51 @@ local DARK = {
 }
 
 local LIGHT = {
-  bg = "#eaeaea",
-  bg_alt = "#d1d1d1",
-  bg_float = "#f4f4f4",
-  bg_line = "#e2e2e1",
-  bg_sel = "#d1d1d1",
-  bg_hl = "#dedede",
-  border = "#b6b6b5",
-  dim = "#767675",
-  dim_hard = "#b6b6b5",
+  bg = "#fdf6e3",
+  bg_alt = "#eee8d5",
+  bg_float = "#fdf6e3",
+  bg_line = "#f6efdc",
+  bg_sel = "#eee8d5",
+  bg_hl = "#eee8d5",
+  border = "#93a1a1",
+  dim = "#839496",
+  dim_hard = "#93a1a1",
 
-  data = "#333332",
-  comment = "#6a6a69",
-  call = "#0b6ea8",
-  quiet = "#4c4c4b",
-  control = "#9a5900",
-  block_fn = "#0b6ea8",
-  block_loop = "#006c4e",
-  block_cond = "#d0001b",
-  block_type = "#9a5900",
-  type = "#9a5900",
-  member = "#006c4e",
-  literal = "#007857",
-  builtin = "#006299",
-  operator = "#9a5900",
-  punct = "#767675",
+  data = "#657b83",
+  comment = "#93a1a1",
+  call = "#268bd2",
+  quiet = "#839496",
+  control = "#b58900",
+  block_fn = "#268bd2",
+  block_loop = "#859900",
+  block_cond = "#dc322f",
+  block_type = "#b58900",
+  type = "#b58900",
+  member = "#859900",
+  literal = "#2aa198",
+  builtin = "#6c71c4",
+  operator = "#b58900",
+  punct = "#839496",
 
-  error = "#b51c1c",
-  warn = "#9a5900",
-  info = "#006299",
-  hint = "#007857",
-  ok = "#006c4f",
+  error = "#dc322f",
+  warn = "#b58900",
+  info = "#268bd2",
+  hint = "#2aa198",
+  ok = "#859900",
 
-  search = "#ffdeaa",
-  search_fg = "#1a1a19",
-  incsearch = "#ffc591",
-  statusline_nc_fg = "#767675",
-  statusline_nc_bg = "#e2e2e1",
-  tabline_fg = "#6a6a69",
-  pmenu_sel = "#d1d1d1",
-  thumb = "#b6b6b5",
-  whitespace = "#d1d1d1",
-  diff_add = "#d5e2d9",
-  diff_change = "#d5dee5",
-  diff_delete = "#efd6d3",
-  diff_text = "#c9dde1",
+  search = "#efe0b6",
+  search_fg = "#002b36",
+  incsearch = "#e0ca88",
+  statusline_nc_fg = "#93a1a1",
+  statusline_nc_bg = "#eee8d5",
+  tabline_fg = "#93a1a1",
+  pmenu_sel = "#eee8d5",
+  thumb = "#93a1a1",
+  whitespace = "#eee8d5",
+  diff_add = "#dfe3b3",
+  diff_change = "#d2e1e0",
+  diff_delete = "#f6cfbf",
+  diff_text = "#bcd6de",
 }
 
 local p = vim.o.background == "light" and LIGHT or DARK
